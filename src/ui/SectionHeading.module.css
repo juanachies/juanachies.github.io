@@ -1,0 +1,27 @@
+.root {
+  display: grid;
+  gap: var(--space-3);
+  max-inline-size: 52rem;
+}
+
+.eyebrow {
+  color: var(--color-accent);
+  font-family: var(--font-mono);
+  font-size: var(--font-size-xs);
+  line-height: var(--line-height-tight);
+  letter-spacing: var(--letter-spacing-wide);
+  text-transform: uppercase;
+}
+
+.heading {
+  max-inline-size: 18ch;
+}
+
+.heading[data-level='3'] {
+  font-size: var(--font-size-h3);
+}
+
+.description {
+  max-inline-size: var(--layout-content-max);
+  color: var(--color-text-muted);
+}

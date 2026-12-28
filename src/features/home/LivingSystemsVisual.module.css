@@ -1,0 +1,56 @@
+.visual {
+  position: relative;
+  min-height: 25rem;
+  border: var(--border-width) solid var(--color-border);
+  background: var(--color-background-elevated);
+  overflow: hidden;
+}
+
+.canvas {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.annotation,
+.caption {
+  position: absolute;
+  z-index: 1;
+  font-family: var(--font-mono);
+  font-size: var(--font-size-xs);
+  letter-spacing: var(--letter-spacing-wide);
+  text-transform: uppercase;
+  pointer-events: none;
+}
+
+.annotation {
+  top: var(--space-6);
+  left: var(--space-6);
+  color: var(--color-accent);
+}
+
+.caption {
+  right: var(--space-6);
+  bottom: var(--space-6);
+  max-inline-size: 16rem;
+  color: var(--color-text-muted);
+  text-align: right;
+}
+
+@media (max-width: 47.999rem) {
+  .visual {
+    min-height: 19rem;
+  }
+
+  .annotation {
+    top: var(--space-4);
+    left: var(--space-4);
+  }
+
+  .caption {
+    right: var(--space-4);
+    bottom: var(--space-4);
+  }
+}

@@ -1,0 +1,96 @@
+:root {
+  color-scheme: dark;
+
+  /* Brand palette */
+  --color-icy-aqua: #affdf0;
+  --color-deep-teal: #3a745d;
+  --color-space-indigo: #393a4f;
+  --color-pitch-black: #241d01;
+  --color-light-green: #beef8d;
+
+  /* Supporting neutrals */
+  --color-warm-off-white: #f5f1e8;
+  --color-soft-neutral: #d4d0c7;
+  --color-muted-neutral: #a7a39a;
+  --color-neutral-dark: #302e2c;
+  --color-neutral-deeper: #1c1810;
+
+  /* Semantic colors */
+  --color-background: var(--color-pitch-black);
+  --color-background-elevated: var(--color-neutral-deeper);
+  --color-surface: var(--color-space-indigo);
+  --color-text: var(--color-warm-off-white);
+  --color-text-muted: var(--color-muted-neutral);
+  --color-heading: var(--color-warm-off-white);
+  --color-accent: var(--color-icy-aqua);
+  --color-accent-secondary: var(--color-light-green);
+  --color-accent-strong: var(--color-deep-teal);
+  --color-link: var(--color-icy-aqua);
+  --color-link-hover: var(--color-light-green);
+  --color-border: rgb(245 241 232 / 20%);
+  --color-border-strong: rgb(245 241 232 / 36%);
+  --color-selection: var(--color-icy-aqua);
+  --color-selection-text: var(--color-pitch-black);
+  --color-focus-ring: var(--color-light-green);
+
+  /* Typography */
+  --font-sans: 'Manrope', 'Avenir Next', 'Segoe UI', sans-serif;
+  --font-mono: 'IBM Plex Mono', 'SFMono-Regular', Consolas, monospace;
+  --font-size-xs: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+  --font-size-sm: clamp(0.875rem, 0.83rem + 0.18vw, 1rem);
+  --font-size-body: clamp(1rem, 0.95rem + 0.25vw, 1.125rem);
+  --font-size-lg: clamp(1.125rem, 1.05rem + 0.35vw, 1.375rem);
+  --font-size-h4: clamp(1.25rem, 1.12rem + 0.55vw, 1.625rem);
+  --font-size-h3: clamp(1.5rem, 1.28rem + 0.95vw, 2.25rem);
+  --font-size-h2: clamp(2rem, 1.55rem + 2.1vw, 3.75rem);
+  --font-size-h1: clamp(2.75rem, 2rem + 3.8vw, 6rem);
+  --font-size-display: clamp(3.5rem, 2.35rem + 5.75vw, 8.5rem);
+  --line-height-tight: 1;
+  --line-height-heading: 1.08;
+  --line-height-body: 1.65;
+  --letter-spacing-tight: -0.04em;
+  --letter-spacing-normal: 0;
+  --letter-spacing-wide: 0.08em;
+
+  /* Spacing: 4px base unit */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-10: 2.5rem;
+  --space-12: 3rem;
+  --space-16: 4rem;
+  --space-20: 5rem;
+  --space-24: 6rem;
+  --space-32: 8rem;
+
+  /* Responsive container and layout */
+  --container-max: 90rem;
+  --container-gutter: clamp(1rem, 4vw, 2.5rem);
+  --container-width: min(
+    var(--container-max),
+    calc(100% - (2 * var(--container-gutter)))
+  );
+  --layout-columns: 12;
+  --layout-gap: clamp(1rem, 2vw, 2rem);
+  --layout-content-max: 70ch;
+
+  /* Borders and radii */
+  --border-width: 1px;
+  --border-width-strong: 2px;
+  --radius-sm: 0.25rem;
+  --radius-md: 0.5rem;
+  --radius-lg: 1rem;
+  --radius-pill: 999rem;
+
+  /* Motion */
+  --motion-duration-fast: 120ms;
+  --motion-duration-normal: 220ms;
+  --motion-duration-slow: 420ms;
+  --motion-ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --motion-ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --motion-ease-organic: cubic-bezier(0.22, 1, 0.36, 1);
+}

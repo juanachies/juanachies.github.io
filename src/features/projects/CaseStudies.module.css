@@ -1,0 +1,9 @@
+.section {
+  padding-block: clamp(var(--space-16), 9vw, var(--space-32));
+  border-top: var(--border-width) solid var(--color-border);
+}
+
+.list {
+  display: grid;
+  gap: clamp(var(--space-16), 8vw, var(--space-32));
+}
