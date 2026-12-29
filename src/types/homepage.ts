@@ -16,4 +16,6 @@ export type ContactItem = {
   label: string
   value: string
   status: string
+  href?: string
+  external?: boolean
 }

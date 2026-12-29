@@ -29,7 +29,17 @@ export function Contact() {
               <div className={styles.item} key={item.label}>
                 <dt>{item.label}</dt>
                 <dd>
-                  <span>{item.value}</span>
+                  {item.href ? (
+                    <a
+                      href={item.href}
+                      target={item.external ? '_blank' : undefined}
+                      rel={item.external ? 'noopener noreferrer' : undefined}
+                    >
+                      {item.value}
+                    </a>
+                  ) : (
+                    <span>{item.value}</span>
+                  )}
                   <span className={styles.status}>{item.status}</span>
                 </dd>
               </div>

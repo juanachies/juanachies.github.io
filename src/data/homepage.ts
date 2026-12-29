@@ -3,6 +3,7 @@ import type {
   ContactItem,
   ExpertiseItem,
 } from '../types/homepage'
+import { publicContact } from '../config/publicContact'
 
 export const expertiseItems: readonly ExpertiseItem[] = [
   {
@@ -62,22 +63,35 @@ export const backgroundItems: readonly BackgroundItem[] = [
 export const contactItems: readonly ContactItem[] = [
   {
     label: 'Email',
-    value: 'Email address pending',
-    status: 'Pending',
+    value: publicContact.email || 'Email address pending',
+    status: publicContact.email ? 'Available' : 'Pending',
+    href: publicContact.email ? `mailto:${publicContact.email}` : undefined,
+  },
+  {
+    label: 'Phone',
+    value: publicContact.phone || 'Phone number pending',
+    status: publicContact.phone ? 'Available' : 'Pending',
+    href: publicContact.phone ? `tel:${publicContact.phone}` : undefined,
   },
   {
     label: 'LinkedIn',
-    value: 'Profile URL pending',
-    status: 'Pending',
+    value: publicContact.linkedInUrl || 'Profile URL pending',
+    status: publicContact.linkedInUrl ? 'Available' : 'Pending',
+    href: publicContact.linkedInUrl || undefined,
+    external: true,
   },
   {
     label: 'GitHub',
-    value: 'Profile URL pending',
-    status: 'Pending',
+    value: publicContact.githubUrl || 'Profile URL pending',
+    status: publicContact.githubUrl ? 'Available' : 'Pending',
+    href: publicContact.githubUrl || undefined,
+    external: true,
   },
   {
     label: 'CV',
-    value: 'CV file pending',
-    status: 'Soon',
+    value: publicContact.cvUrl || 'CV file pending',
+    status: publicContact.cvUrl ? 'Available' : 'Soon',
+    href: publicContact.cvUrl || undefined,
+    external: publicContact.cvUrl?.startsWith('http') === true,
   },
 ] as const
