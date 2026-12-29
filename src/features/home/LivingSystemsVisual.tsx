@@ -1,35 +1,63 @@
-import { useEffect, useRef } from 'react'
-import { createLivingSystemsRenderer } from '../../graphics/scenes/livingSystems'
+import { Component, type ErrorInfo, type ReactNode, useState } from 'react'
+import BioSculpture from '../../graphics/components/BioSculpture'
 import styles from './LivingSystemsVisual.module.css'
 
-export function LivingSystemsVisual() {
-  const containerRef = useRef<HTMLDivElement>(null)
-  const canvasRef = useRef<HTMLCanvasElement>(null)
+function supportsWebGl() {
+  try {
+    const canvas = document.createElement('canvas')
+    return Boolean(canvas.getContext('webgl2') || canvas.getContext('webgl'))
+  } catch {
+    return false
+  }
+}
 
-  useEffect(() => {
-    const container = containerRef.current
-    const canvas = canvasRef.current
+class SceneErrorBoundary extends Component<
+  { children: ReactNode },
+  { error: string }
+> {
+  state = { error: '' }
 
-    if (!container || !canvas) {
-      return
+  static getDerivedStateFromError(error: Error) {
+    return { error: error.message }
+  }
+
+  componentDidCatch(error: Error, info: ErrorInfo) {
+    console.error('Living Systems scene failed to mount', error, info)
+  }
+
+  render() {
+    if (this.state.error) {
+      return (
+        <div className={styles.sceneError}>
+          3D scene error: {this.state.error}
+        </div>
+      )
     }
 
-    return createLivingSystemsRenderer(container, canvas)
-  }, [])
+    return this.props.children
+  }
+}
+
+export function LivingSystemsVisual() {
+  const [webGlAvailable] = useState(() => supportsWebGl())
 
   return (
     <div
-      ref={containerRef}
       className={styles.visual}
       role="img"
-      aria-label="Organic generative visual representing interconnected living systems"
+      aria-label="Interactive free-floating translucent biological sculpture"
       data-gsap-hero-visual
     >
-      <canvas ref={canvasRef} className={styles.canvas} aria-hidden="true">
-        Organic generative visual
-      </canvas>
-      <span className={styles.annotation}>VISUAL / 01</span>
-      <span className={styles.caption}>Living system · computational growth</span>
+      {webGlAvailable ? (
+        <SceneErrorBoundary>
+          <BioSculpture />
+        </SceneErrorBoundary>
+      ) : (
+        <div className={styles.fallback}>
+          Living systems visualization requires WebGL.
+        </div>
+      )}
+
     </div>
   )
 }
