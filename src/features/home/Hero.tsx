@@ -1,7 +1,7 @@
 import type { MouseEvent } from 'react'
 import { Container } from '../../ui/Container'
+import BioBackground from '../../graphics/components/BioBackground'
 import styles from './Hero.module.css'
-import { LivingSystemsVisual } from './LivingSystemsVisual'
 
 export function Hero() {
   const handleCvClick = (event: MouseEvent<HTMLAnchorElement>) => {
@@ -14,6 +14,7 @@ export function Hero() {
       aria-labelledby="hero-title"
       data-gsap-hero
     >
+      <BioBackground />
       <Container className={styles.grid}>
         <div className={styles.content}>
           <p className={styles.label} data-gsap-hero-enter>
@@ -64,7 +65,6 @@ export function Hero() {
           </ul>
         </div>
 
-        <LivingSystemsVisual />
       </Container>
     </section>
   )

@@ -36,11 +36,11 @@ export function usePortfolioAnimations(
         if (visual) {
           gsap.fromTo(
             visual,
-            { opacity: 0.72, scale: 0.96, yPercent: 3 },
+            { opacity: 0.72, scale: 1, yPercent: 0 },
             {
               opacity: 1,
               scale: 1,
-              yPercent: -2,
+              yPercent: 0,
               ease: 'none',
               scrollTrigger: {
                 trigger: hero,
